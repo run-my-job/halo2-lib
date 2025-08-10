@@ -1,17 +1,13 @@
 name: Tests
 
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main", "develop", "community-edition", "release-*"]
+on: push
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   build:
-    runs-on: ubuntu-latest-64core-256ram
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +35,7 @@ jobs:
 
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
